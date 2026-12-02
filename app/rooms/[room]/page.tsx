@@ -1,3 +1,4 @@
+import { previewImage, previewImageLabel, localPhotoReview } from '@/lib/imagery';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import SiteHeader from '@/components/SiteHeader';
@@ -21,6 +22,8 @@ export default async function RoomDetail({ params }: { params: Promise<{ room: s
     ? { image: 'bathroom', label: 'Bathroom design inspiration' }
     : { image: 'lounge', label: 'Suite living area inspiration' };
 
+  const inspirationLabel = previewImageLabel(inspiration.label, inspiration.image === 'bathroom' ? 'Bathroom' : 'Suite living area');
+
   return <>
     <SiteHeader />
     <main className="detail-page">
@@ -40,15 +43,15 @@ export default async function RoomDetail({ params }: { params: Promise<{ room: s
         </aside>
       </div>
       <div className="detail-body">
-        <p>This candidate photograph is for local design review. The actual room category and specifications are pending verification.</p>
+        <p>{localPhotoReview ? 'This candidate photograph is for local design review.' : 'Illustrations are provided for this preview.'} The actual room category and specifications are pending verification.</p>
         <figure className="room-inspiration">
-          <img src={`/images/review/${inspiration.image}.webp`} alt={inspiration.label} loading="lazy" />
-          <figcaption>{inspiration.label} · General reference</figcaption>
+          <img src={previewImage(inspiration.image)} alt={inspirationLabel} loading="lazy" />
+          <figcaption>{inspirationLabel} · General reference</figcaption>
         </figure>
         <h2>Amenities</h2>
         <p>Room-specific amenities, dimensions and occupancy are pending verification.</p>
         <h2>Important information</h2>
-        <p>All rates and occupancy limits shown in the booking flow are fictional for this private demo.</p>
+        <p>All rates and occupancy limits shown in the booking flow are fictional for this demo.</p>
       </div>
       <section className="other-rooms">
         <h2>Other rooms</h2>

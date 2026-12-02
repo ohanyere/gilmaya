@@ -1,3 +1,4 @@
+import { previewImage } from '@/lib/imagery';
 import { rates, type Rate } from './booking';
 
 export const roomOrder = ['preview-01', 'preview-02', 'preview-03', 'preview-04', 'preview-05', 'preview-06'] as const;
@@ -11,7 +12,7 @@ const previews = roomOrder.map((id, index) => {
   return [id, {
     id,
     name: `Room Preview ${number}`,
-    image: `/images/review/room-${number}.webp`,
+    image: previewImage(`room-${number}`),
     maxAdults: 2,
     maxChildren: id === defaultRoomId ? 1 : 0,
     baseRate: sampleRates[index],

@@ -1,6 +1,6 @@
 # Gilmaya Hotel and Suites image placement plan
 
-The homepage now uses all eight supplied concept images. The slots below need verified Gilmaya Hotel and Suites photography or details before a fuller launch. No Sea Point or stock imagery is used.
+The public preview uses original illustrations in the existing image slots. See [Image sources](IMAGE_SOURCES.md) for the public and local review asset inventory.
 
 | Page | Required subject | Placement | Preferred crop |
 | --- | --- | --- | --- |
@@ -15,4 +15,4 @@ The homepage now uses all eight supplied concept images. The slots below need ve
 | What's On | Local event or experience | Story cards | Landscape 3:2 |
 | Contact | Arrival entrance or surrounding streetscape | Header or location section | Wide 16:9 with clear wayfinding context |
 
-Twin, Queen, and King each keep their own image throughout cards, details, and booking. The restaurant, conference, banquet, lobby, and exterior images appear in their assigned homepage positions.
+Reuse each room’s assigned image consistently throughout cards, details, and booking.

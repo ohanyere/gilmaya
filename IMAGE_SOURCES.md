@@ -1,8 +1,10 @@
 # Gilmaya local photography review
 
-Every photograph listed here is hotel-owned third-party material with no clearance for public reuse. Use these files and any screenshots containing them only for local review. Obtain permission or use licensed replacements before publishing. The originals are stored as JPEGs under `public/images/review/` with corresponding full-frame WebP derivatives. The WebP conversion preserves proportions, visible branding and watermarks. Existing concept assets remain in place for rollback.
+Every photograph listed here is hotel-owned third-party material with no clearance for public reuse. Use these files and any screenshots containing them only for local review. The JPEG originals and full-frame WebP derivatives live in `.audit/review-images/`. The WebP conversion preserves proportions, visible branding and watermarks. Git, Vercel uploads, and Next.js deployment tracing exclude `.audit/`.
 
-The review asset directory is excluded from Git and Vercel uploads. This review configuration requires `GILMAYA_LOCAL_PHOTO_REVIEW=1` for a local production build and rejects Vercel builds. Use `npm run start -- --hostname 127.0.0.1` for local production QA.
+For an older local checkout, move the review folder out of the web root with `mkdir -p .audit && mv public/images/review .audit/review-images`. Start an opt-in review with `GILMAYA_LOCAL_PHOTO_REVIEW=1 npm run dev -- --hostname 127.0.0.1`. For local production QA, set the flag for both `npm run build` and `npm run start -- --hostname 127.0.0.1`. Vercel always selects the public assets.
+
+The public preview uses original abstract WebP illustrations in `public/images/preview/`: hotel exterior, reception, six individually coloured room cards (`room-01` to `room-06`), bathroom, suite lounge, restaurant, conference space, and banquet space. The previous concept PNGs had no documented public-use clearance and were removed from the web root.
 
 | Local file stem | Original URL | Public reuse |
 | --- | --- | --- |
