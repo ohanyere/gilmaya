@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+.env*
+.audit/
+.data/
+
+!.env.example
+.vercel/
+
+# Third-party photography for local review only
+/public/images/review/

@@ -1,0 +1,8 @@
+import Link from 'next/link';
+import SiteHeader from '@/components/SiteHeader';
+import Footer from '@/components/Footer';
+import {roomOrder,rooms} from '@/lib/rooms';
+import {money} from '@/lib/booking';
+import {bookingHandoffHref} from '@/lib/booking-handoff';
+
+export default function Rooms(){return <><SiteHeader/><main className="white-page"><section className="plain-title"><h1>Rooms</h1><p>Local photography preview</p></section><div className="gold-rule"/><p className="listing-lead">Six candidate photographs for layout review. Room categories and specifications are pending verification.</p><section className="reference-room-grid" aria-label="Gilmaya Hotel and Suites rooms">{roomOrder.map(id=>{const room=rooms[id];return <article className="catalog-photo-card" key={id}><img src={room.image} alt={`${room.name}`}/><div className="catalog-photo-shade"/><div className="catalog-photo-copy"><h2>{room.name}</h2><p><span>From </span><strong>{money(room.baseRate)}</strong><span> per night</span></p><div className="catalog-photo-actions"><span>Demo occupancy up to {room.maxAdults+room.maxChildren} guests</span><div><Link className="button button-secondary" href={`/rooms/${id}`}>More Details</Link><Link className="button button-primary" href={bookingHandoffHref({room:id})}>Book Online</Link></div></div></div></article>})}</section><section className="book-direct"><h2>It’s best to book direct</h2><p>Peace of mind and a clear sample rate</p><div><span>Best available demo rates</span><span>Room details before you book</span><span>Instant sample confirmation</span><span>Secure local demo flow</span></div></section></main><Footer/></>}
