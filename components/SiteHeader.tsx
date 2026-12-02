@@ -17,7 +17,6 @@ export default function SiteHeader({ overlay=false }: { overlay?: boolean }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   return <header className={`site-header ${overlay ? 'over-hero' : ''} ${scrolled ? 'is-scrolled' : ''}`}>
-    <div className="topline" aria-hidden="true" />
     <div className="navline">
       <Link className="brand" href="/" aria-label="Gilmaya Hotel and Suites home"><span className="brand-mark">G</span><span>Gilmaya</span></Link>
       <nav className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">{links.map(([label,url]) => <Link key={url} href={url} aria-current={pathname===url?'page':undefined} onClick={() => setOpen(false)}>{label}</Link>)}</nav>
