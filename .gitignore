@@ -8,6 +8,3 @@ out
 
 !.env.example
 .vercel/
-
-# Third-party photography for local review only
-/public/images/review/

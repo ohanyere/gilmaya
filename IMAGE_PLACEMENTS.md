@@ -1,6 +1,6 @@
 # Gilmaya Hotel and Suites image placement plan
 
-The public preview uses original illustrations in the existing image slots. See [Image sources](IMAGE_SOURCES.md) for the public and local review asset inventory.
+The website uses the selected reference photographs in their approved review placements. See [Image sources](IMAGE_SOURCES.md) for attribution and public-use permission status.
 
 | Page | Required subject | Placement | Preferred crop |
 | --- | --- | --- | --- |

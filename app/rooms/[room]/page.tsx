@@ -1,4 +1,4 @@
-import { previewImage, previewImageLabel, localPhotoReview } from '@/lib/imagery';
+import { previewImage } from '@/lib/imagery';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import SiteHeader from '@/components/SiteHeader';
@@ -22,8 +22,6 @@ export default async function RoomDetail({ params }: { params: Promise<{ room: s
     ? { image: 'bathroom', label: 'Bathroom design inspiration' }
     : { image: 'lounge', label: 'Suite living area inspiration' };
 
-  const inspirationLabel = previewImageLabel(inspiration.label, inspiration.image === 'bathroom' ? 'Bathroom' : 'Suite living area');
-
   return <>
     <SiteHeader />
     <main className="detail-page">
@@ -43,10 +41,10 @@ export default async function RoomDetail({ params }: { params: Promise<{ room: s
         </aside>
       </div>
       <div className="detail-body">
-        <p>{localPhotoReview ? 'This candidate photograph is for local design review.' : 'Illustrations are provided for this preview.'} The actual room category and specifications are pending verification.</p>
+        <p>{'This photograph is a general visual reference.'} The actual room category and specifications are pending verification.</p>
         <figure className="room-inspiration">
-          <img src={previewImage(inspiration.image)} alt={inspirationLabel} loading="lazy" />
-          <figcaption>{inspirationLabel} · General reference</figcaption>
+          <img src={previewImage(inspiration.image)} alt={inspiration.label} loading="lazy" />
+          <figcaption>{inspiration.label} · General reference</figcaption>
         </figure>
         <h2>Amenities</h2>
         <p>Room-specific amenities, dimensions and occupancy are pending verification.</p>

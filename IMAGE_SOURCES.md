@@ -1,12 +1,10 @@
-# Gilmaya local photography review
+# Gilmaya reference photography
 
-Every photograph listed here is hotel-owned third-party material with no clearance for public reuse. Use these files and any screenshots containing them only for local review. The JPEG originals and full-frame WebP derivatives live in `.audit/review-images/`. The WebP conversion preserves proportions, visible branding and watermarks. Git, Vercel uploads, and Next.js deployment tracing exclude `.audit/`.
+The website uses the 13 selected third-party reference photographs listed below. The deployed files in `public/images/review/` are byte-for-byte copies of the approved visual review WebPs, with the original proportions, branding and watermarks preserved. The JPEG originals and archival WebPs remain in `.audit/review-images/`. Git, Vercel uploads, and Next.js deployment tracing exclude `.audit/`.
 
-For an older local checkout, move the review folder out of the web root with `mkdir -p .audit && mv public/images/review .audit/review-images`. Start an opt-in review with `GILMAYA_LOCAL_PHOTO_REVIEW=1 npm run dev -- --hostname 127.0.0.1`. For local production QA, set the flag for both `npm run build` and `npm run start -- --hostname 127.0.0.1`. Vercel always selects the public assets.
+Approval of the visual selection does not establish public-use permission. Public reuse remains uncleared for every photograph listed here. These are reference images from other properties.
 
-The public preview uses original abstract WebP illustrations in `public/images/preview/`: hotel exterior, reception, six individually coloured room cards (`room-01` to `room-06`), bathroom, suite lounge, restaurant, conference space, and banquet space. The previous concept PNGs had no documented public-use clearance and were removed from the web root.
-
-| Local file stem | Original URL | Public reuse |
+| Published WebP stem | Original URL | Public reuse |
 | --- | --- | --- |
 | `hero` | [Original JPEG](https://media.radissonhotels.net/image/park-inn-by-radisson-serviced-apartments-lagos-victoria-island/exterior/16256-117732-f75440412_3XL.jpg) | Not cleared |
 | `room-01` | [Original JPEG](https://media.radissonhotels.net/image/park-inn-by-radisson-serviced-apartments-lagos-victoria-island/guest-room/16256-117732-f75439284_3XL.jpg) | Not cleared |
